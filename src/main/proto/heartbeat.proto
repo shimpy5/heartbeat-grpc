@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package heartbeat.v1;
+
+option java_multiple_files = true;
+option java_package = "com.heartbeat.grpc";
+option java_outer_classname = "HeartbeatProto";
+
+// Minimal heartbeat service. The client sends a Heartbeat RPC every
+// heartbeat.interval.ms. If the client cannot get a successful response
+// within session.timeout.ms, it considers the server unresponsive.
+service HeartbeatService {
+    rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+}
+
+message HeartbeatRequest {
+    // Identifier for this client (useful for server-side logging).
+    string client_id = 1;
+}
+
+message HeartbeatResponse {
+    // Human-readable status, e.g. "Server is alive".
+    string message = 1;
+    // Server wall-clock time when the heartbeat was received, in ms since epoch.
+    int64 server_timestamp_ms = 2;
+}
